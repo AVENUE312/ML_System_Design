@@ -1,0 +1,42 @@
+{
+ "version": "A-2017-08",
+ "hidden": [
+  64,
+  32
+ ],
+ "epochs": 8,
+ "inputs": [
+  "promise_days",
+  "approve_hours",
+  "price",
+  "freight",
+  "weight",
+  "volume",
+  "dist_km",
+  "n_items",
+  "installments",
+  "seller_late_rate",
+  "log_seller_done",
+  "same_state",
+  "n_sellers",
+  "customer_state",
+  "seller_state",
+  "cat",
+  "pay_type",
+  "weekday"
+ ],
+ "dim": 93,
+ "torch": "2.16.0+cu132",
+ "numpy": "2.5.3",
+ "python": "3.13.18",
+ "decision": {
+  "m": 0.9614460611980056,
+  "check_cost": 0.43941081878484434,
+  "p_fix": 0.5,
+  "sac": 1.647301382746494,
+  "refund": 1.0,
+  "repeat": 0.023528665412591607,
+  "late_mult": 1.0
+ },
+ "rows": 18983
+}

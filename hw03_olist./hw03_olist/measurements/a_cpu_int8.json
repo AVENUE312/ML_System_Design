@@ -1,0 +1,65 @@
+{
+ "device": "cpu",
+ "quant": "int8",
+ "threads": 1,
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "cpu_count": 2,
+ "mem_total_gb": 7.8,
+ "python": "3.13.18",
+ "torch": "2.16.0+cu132",
+ "numpy": "2.5.3",
+ "weights_device": "cpu (int8)",
+ "model_version": "A-2017-12",
+ "cold_start_ms": 1714.757291999831,
+ "single": [
+  {
+   "n": 1000,
+   "ok": 1000,
+   "p50_ms": 0.19593350020841171,
+   "p95_ms": 0.2566281995996178,
+   "decisions_per_s": 4842.541377342369
+  },
+  {
+   "n": 1000,
+   "ok": 1000,
+   "p50_ms": 0.19504250008139934,
+   "p95_ms": 0.30897014994479827,
+   "decisions_per_s": 4560.729444162583
+  },
+  {
+   "n": 1000,
+   "ok": 1000,
+   "p50_ms": 0.1912990001073922,
+   "p95_ms": 0.3195807001020512,
+   "decisions_per_s": 4665.148275971776
+  }
+ ],
+ "batched": [
+  {
+   "n_rows": 16987,
+   "n_batches": 67,
+   "batch": 256,
+   "p50_batch_ms": 0.5658670002048893,
+   "p95_batch_ms": 0.904919599952336,
+   "decisions_per_s": 383930.45703228406
+  },
+  {
+   "n_rows": 16987,
+   "n_batches": 67,
+   "batch": 256,
+   "p50_batch_ms": 0.6524000000354135,
+   "p95_batch_ms": 1.034931899903313,
+   "decisions_per_s": 331351.48590342957
+  },
+  {
+   "n_rows": 16987,
+   "n_batches": 67,
+   "batch": 256,
+   "p50_batch_ms": 0.638506000086636,
+   "p95_batch_ms": 1.0221306997664215,
+   "decisions_per_s": 338475.23987806524
+  }
+ ],
+ "peak_rss_mb": 1174.90234375,
+ "process_wall_ms": 3064.5597140000973
+}
