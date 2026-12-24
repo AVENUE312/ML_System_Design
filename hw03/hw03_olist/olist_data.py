@@ -127,6 +127,24 @@ def seller_handling(df, prior_days=3.0, strength=5):
     return pd.Series(val.to_numpy(), index=out.order_id.to_numpy())
 
 
+def history_dz2(d, extra):
+    """История продавца по правилам ДЗ 2: без итогового статуса прошлых заказов и без собственного исхода."""
+    o = extra["orders_all"].merge(extra["first_seller"], on="order_id")
+    t_end = o.order_estimated_delivery_date + pd.Timedelta(days=1)
+    in_time = o.order_delivered_customer_date < t_end
+    ev = pd.DataFrame({"order_id": o.order_id, "seller_id": o.seller_id, "late": (~in_time).astype(int),
+                       "known_at": o.order_delivered_customer_date.where(in_time, t_end)}).sort_values("known_at")
+    ev["done"] = ev.groupby("seller_id").cumcount() + 1
+    ev["bad"] = ev.groupby("seller_id").late.cumsum()
+    q = d[["order_id", "seller_id", "t"]].sort_values("t")
+    h = pd.merge_asof(q, ev.rename(columns={"known_at": "t"})[["seller_id", "t", "done", "bad"]], on="t", by="seller_id",
+                      allow_exact_matches=False).set_index("order_id")[["done", "bad"]].fillna(0).reindex(d.order_id)
+    own = ev.set_index("order_id").reindex(d.order_id)
+    seen = own.known_at.to_numpy() < d.t.to_numpy()
+    done, bad = h.done.to_numpy() - seen, h.bad.to_numpy() - seen * own.late.to_numpy()
+    return d.assign(seller_late_rate=(bad + STRENGTH * PRIOR) / (done + STRENGTH), log_seller_done=np.log1p(done))
+
+
 def build(verbose=True):
     T = {n.replace("olist_", "").replace("_dataset", ""): load_table(n) for n in FILES}
     T["order_items"][["price", "freight_value"]] = T["order_items"][["price", "freight_value"]] / BRL_PER_USD
@@ -223,7 +241,8 @@ def build(verbose=True):
 
     sac = BASE["sac_brl_2019"] * to_2026(2019) / BRL_PER_USD
     extra = {"repeat_drop": repeat_drop, "avg_order_2026": avg_order_2026, "sac_cost": sac,
-             "orders_all": orders, "top_categories": list(top_categories)}
+             "orders_all": orders, "top_categories": list(top_categories),
+             "first_seller": items.drop_duplicates("order_id")[["order_id", "seller_id"]]}
     return df, fit_tune, tune, train, test, extra
 
 
